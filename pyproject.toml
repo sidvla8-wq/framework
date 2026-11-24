@@ -17,7 +17,9 @@ dependencies = [
     "redis (>=8.1.0,<9.0.0)",
     "celery (>=5.7.0,<6.0.0)",
     "djangorestframework-simplejwt (>=5.5.1,<6.0.0)",
-    "django-filter (>=26.2,<27.0)"
+    "django-filter (>=26.2,<27.0)",
+    "drf-spectacular (>=0.30.0,<0.31.0)",
+    "yookassa (>=3.13.0,<4.0.0)"
 ]
 
 

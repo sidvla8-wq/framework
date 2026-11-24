@@ -17,6 +17,7 @@
 - poetry add psycopg2-binary
 - poetry add redis celery
 - poetry add djangorestframework-simplejwt django-filter
+- poetry add yookassa
 
 
 ## 30.1 Вьюсеты и дженерики

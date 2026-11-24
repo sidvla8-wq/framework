@@ -3,6 +3,11 @@ from rest_framework import generics, permissions, status, viewsets
 from rest_framework.response import Response
 from rest_framework_simplejwt.tokens import RefreshToken
 
+
+from django.shortcuts import get_object_or_404
+from rest_framework.views import APIView
+from courses.services.stripe_service import get_payment_link, retrieve_stripe_session
+
 from .models import Payment
 from .permissions import IsOwnerOrReadOnly
 from .serializers import (
@@ -60,3 +65,26 @@ class PaymentViewSet(viewsets.ModelViewSet):
     queryset = Payment.objects.all()
     serializer_class = PaymentSerializer
     permission_classes = [permissions.IsAuthenticated]
+
+
+@extend_schema(summary='Создание платежа и получение ссылки на оплату', responses=PaymentSerializer)
+class PaymentCreateAPIView(generics.CreateAPIView):
+    serializer_class = PaymentSerializer
+    permission_classes = [IsAuthenticated]
+
+    def perform_create(self, serializer):
+        payment = serializer.save(user=self.request.user)
+        payment.session_id, payment.link = get_payment_link(payment)
+        payment.save()
+
+
+class PaymentStatusAPIView(APIView):
+    """Доп. задание: проверка статуса платежа по id сессии."""
+    permission_classes = [IsAuthenticated]
+
+    @extend_schema(responses={200: {'type': 'object', 'properties': {'status': {'type': 'string'}}}})
+    def get(self, request, session_id):
+        payment = get_object_or_404(Payment, session_id=session_id, user=request.user)
+        payment.status = retrieve_stripe_session(session_id)
+        payment.save()
+        return Response({'status': payment.status})
