@@ -86,3 +86,9 @@ class PaymentViewSet(viewsets.ModelViewSet):
             "payment_status": session.payment_status,  # paid / unpaid
             "local_status": payment.status,
         })
+
+def partial_update(self, request, *args, **kwargs):
+    response = super().partial_update(request, *args, **kwargs)
+    course = self.get_object()
+    send_course_update_notification.delay(course.id)
+    return response
