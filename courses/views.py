@@ -10,7 +10,7 @@ from .services.stripe_service import (
     create_stripe_product,
     create_stripe_price,
     create_checkout_session,
-    retrieve_checkout_session,
+
 )
 from django.conf import settings
 

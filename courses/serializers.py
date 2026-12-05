@@ -2,7 +2,7 @@ from rest_framework import serializers
 from django.core.exceptions import ValidationError
 from django.core.validators import URLValidator
 
-from .models import Course, Lesson, Subscription
+from .models import Course, Lesson, Payment, Subscription
 
 
 class CourseSerializer(serializers.ModelSerializer):
