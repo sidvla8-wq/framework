@@ -49,12 +49,22 @@ INSTALLED_APPS = [
     'users',
     'drf_spectacular',
     'django_celery_beat',
+    'habits',
+
 ]
 
 
 
 REST_FRAMEWORK = {
     'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
+    'DEFAULT_AUTHENTICATION_CLASSES': (
+        'rest_framework_simplejwt.authentication.JWTAuthentication',
+    ),
+    'DEFAULT_PERMISSION_CLASSES': (
+        'rest_framework.permissions.IsAuthenticated',
+    ),
+    'DEFAULT_PAGINATION_CLASS': 'habits.paginations.HabitPagination',
+    'PAGE_SIZE': 5,
 }
 
 SPECTACULAR_SETTINGS = {
@@ -109,4 +119,21 @@ CELERY_BEAT_SCHEDULE = {
         'task': 'users.tasks.block_inactive_users',
         'schedule': crontab(hour=3, minute=0),
     },
+    'send-habit-reminders': {
+        'task': 'habits.tasks.send_habit_reminders',
+        'schedule': crontab(minute='*'),
+    }
 }
+
+
+CORS_ALLOWED_ORIGINS = os.environ.get(
+    'CORS_ALLOWED_ORIGINS', 'http://localhost:3000'
+).split(',')
+
+
+TELEGRAM_TOKEN = os.environ.get('TELEGRAM_TOKEN')
+TELEGRAM_BOT_URL = f'https://api.telegram.org/bot{TELEGRAM_TOKEN}/'
+
+
+TIME_ZONE = 'Europe/Moscow'
+USE_TZ = True

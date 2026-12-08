@@ -42,3 +42,5 @@ class Payment(models.Model):
 
     def __str__(self):
         return f"{self.user.email} — {self.amount} ({self.method})"
+
+telegram_chat_id = models.CharField(max_length=50, blank=True, null=True, verbose_name='Telegram chat_id')

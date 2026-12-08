@@ -18,6 +18,7 @@
 - poetry add redis celery
 - poetry add djangorestframework-simplejwt django-filter
 - poetry add yookassa
+- pip install django-corsheaders requests (пришлось поставить напрямую в окружение, видимо через poetry какойто конфликт)
 
 
 ## 30.1 Вьюсеты и дженерики
@@ -43,3 +44,7 @@
 ## 33 Celery
 
 Выполнено согласно условию
+
+## Проект 5. Трекер привычек
+
+Курсовая работа, выполняю согласно заданию 
