@@ -19,6 +19,8 @@
 - poetry add djangorestframework-simplejwt django-filter
 - poetry add yookassa
 - pip install django-corsheaders requests (пришлось поставить напрямую в окружение, видимо через poetry какойто конфликт)
+- устанавливаем Docker с сайта docker.com/products/docker-desktop (согласно ОС)
+- poetry add docker
 
 
 ## 30.1 Вьюсеты и дженерики
@@ -48,3 +50,7 @@
 ## Проект 5. Трекер привычек
 
 Курсовая работа, выполняю согласно заданию 
+
+## 34.2 Docker Compose
+
+Выполнено согласно условию
