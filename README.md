@@ -21,6 +21,7 @@
 - pip install django-corsheaders requests (пришлось поставить напрямую в окружение, видимо через poetry какойто конфликт)
 - устанавливаем Docker с сайта docker.com/products/docker-desktop (согласно ОС)
 - poetry add docker
+- docker compose up --build -d
 
 
 ## 30.1 Вьюсеты и дженерики
@@ -52,5 +53,9 @@
 Курсовая работа, выполняю согласно заданию 
 
 ## 34.2 Docker Compose
+
+Выполнено согласно условию
+
+## 35.2 CI/CD и GitHub Actions
 
 Выполнено согласно условию

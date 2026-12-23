@@ -53,6 +53,7 @@ INSTALLED_APPS = [
 
 ]
 
+STATIC_URL = '/static/'
 
 
 REST_FRAMEWORK = {
