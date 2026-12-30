@@ -31,7 +31,7 @@ STRIPE_CURRENCY = "rub"
 
 
 DEBUG = True
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = os.environ.get('ALLOWED_HOSTS', '').split(',')
 
 
 ROOT_URLCONF = 'lms_project.urls'
