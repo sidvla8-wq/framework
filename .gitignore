@@ -218,3 +218,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+__pycache__
+*.pyc
+
+*.pub
+id_rsa
+id_ed25519
+*.pem
+.env
