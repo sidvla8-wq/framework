@@ -3,6 +3,8 @@ from rest_framework import generics, permissions, status, viewsets
 from rest_framework.response import Response
 from rest_framework_simplejwt.tokens import RefreshToken
 from .serializers import RegisterSerializer
+from drf_spectacular.utils import extend_schema
+from rest_framework.permissions import IsAuthenticated
 
 
 from django.shortcuts import get_object_or_404
@@ -89,6 +91,7 @@ class PaymentStatusAPIView(APIView):
         payment.status = retrieve_stripe_session(session_id)
         payment.save()
         return Response({'status': payment.status})
+
 
 class RegisterAPIView(generics.CreateAPIView):
     serializer_class = RegisterSerializer

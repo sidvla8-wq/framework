@@ -1,4 +1,6 @@
 from yookassa import Configuration, Payment
+from django.conf import settings
+
 
 Configuration.account_id = settings.YOOKASSA_SHOP_ID
 Configuration.api_key = settings.YOOKASSA_SECRET_KEY

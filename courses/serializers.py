@@ -38,6 +38,7 @@ class SubscriptionSerializer(serializers.ModelSerializer):
         fields = '__all__'
         read_only_fields = ('user',)
 
+
 class PaymentSerializer(serializers.ModelSerializer):
     class Meta:
         model = Payment

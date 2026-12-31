@@ -35,4 +35,3 @@ def validate_periodicity(value):
         raise ValidationError('Периодичность не может быть меньше одного дня.')
     if value > MAX_PERIODICITY:
         raise ValidationError(f'Нельзя выполнять привычку реже, чем раз в {MAX_PERIODICITY} дней.')
-    

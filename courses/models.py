@@ -58,6 +58,7 @@ from django.contrib.auth import get_user_model
 
 User = get_user_model()
 
+
 class Payment(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE)
     course = models.ForeignKey('Course', on_delete=models.PROTECT)

@@ -11,7 +11,7 @@ from .services.stripe_service import (
     create_stripe_product,
     create_stripe_price,
     create_checkout_session,
-
+    retrieve_checkout_session,
 )
 from django.conf import settings
 
@@ -88,11 +88,6 @@ class PaymentViewSet(viewsets.ModelViewSet):
             "local_status": payment.status,
         })
 
-def partial_update(self, request, *args, **kwargs):
-    response = super().partial_update(request, *args, **kwargs)
-    course = self.get_object()
-    send_course_update_notification.delay(course.id)
-    return response
 
 class CourseViewSet(viewsets.ModelViewSet):
     queryset = Course.objects.all()

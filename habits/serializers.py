@@ -37,4 +37,3 @@ class PublicHabitSerializer(serializers.ModelSerializer):
     class Meta:
         model = Habit
         fields = ('action', 'place', 'time', 'periodicity', 'execution_time')
-        

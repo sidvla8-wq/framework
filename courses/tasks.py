@@ -20,7 +20,9 @@ def send_course_update_notification(course_id):
             fail_silently=True,
         )
 
+
 User = get_user_model()
+
 
 @shared_task
 def block_inactive_users():

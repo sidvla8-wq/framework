@@ -47,8 +47,8 @@ class CoursesTests(TestCase):
         response = self.client.get(url)
         self._assert_status(response, 200, "test_get_course_detail")
 
-
     # Тест 2: создание урока владельцем курса
+
     def test_create_lesson_by_owner(self):
         url = '/api/lessons/'
         data = {

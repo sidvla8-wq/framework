@@ -5,6 +5,7 @@ from datetime import timedelta
 
 User = get_user_model()
 
+
 @shared_task
 def block_inactive_users():
     old = timezone.now() - timedelta(days=30)

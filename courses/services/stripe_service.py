@@ -78,3 +78,9 @@ def create_checkout_session(payment):
         cancel_url='http://localhost:8000/api/payments/cancel/',
     )
     return session
+
+
+def retrieve_checkout_session(session_id: str):
+    """Получает Checkout Session из Stripe по её id (для проверки статуса оплаты)."""
+    import stripe
+    return stripe.checkout.Session.retrieve(session_id)

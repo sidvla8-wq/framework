@@ -9,18 +9,21 @@ def is_moderator(user):
 
 class IsModer(permissions.BasePermission):
     """Разрешает доступ только модераторам"""
+
     def has_permission(self, request, view):
         return is_moderator(request.user)
 
 
 class IsOwner(permissions.BasePermission):
     """Разрешает доступ только владельцу объекта"""
+
     def has_object_permission(self, request, view, obj):
         return obj.owner == request.user
 
 
 class IsModerOrOwner(BasePermission):
     """Модератор ИЛИ владелец объекта — заменяет IsModer() | IsOwner()"""
+
     def has_permission(self, request, view):
         # на уровне списка достаточно быть авторизованным
         return request.user.is_authenticated
@@ -33,6 +36,7 @@ class IsModerOrOwner(BasePermission):
 
 class IsOwnerOrReadOnly(permissions.BasePermission):
     """Чтение всем, изменение — только владельцу"""
+
     def has_object_permission(self, request, view, obj):
         if request.method in SAFE_METHODS:
             return True
